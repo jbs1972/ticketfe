@@ -21,6 +21,7 @@ const ConfirmDialog = ({
   confirmVariant = "primary",
   loading = false,
   requireDeleteConfirmation = false,
+  confirmationValue = "DELETE",
   onConfirm,
   onCancel,
 }) => {
@@ -33,7 +34,7 @@ const ConfirmDialog = ({
   }, [open]);
 
   const isDeleteConfirmed =
-    !requireDeleteConfirmation || confirmationText === "DELETE";
+    !requireDeleteConfirmation || confirmationText === confirmationValue;
 
   return (
     <Modal
@@ -76,13 +77,14 @@ const ConfirmDialog = ({
         {requireDeleteConfirmation && (
           <div className="mt-4 w-full text-left">
             <label className="mb-1.5 block text-sm font-medium text-gray-700">
-              Type <span className="font-bold">DELETE</span> to continue
+              Type <span className="font-bold">{confirmationValue}</span> to
+              continue
             </label>
             <input
               type="text"
               value={confirmationText}
               onChange={(e) => setConfirmationText(e.target.value)}
-              placeholder="DELETE"
+              placeholder={confirmationValue}
               autoComplete="off"
               className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none transition-all focus:border-red-500 focus:ring-2 focus:ring-red-200"
             />

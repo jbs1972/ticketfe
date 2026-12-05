@@ -6,6 +6,8 @@ const LABELS = {
   tickets: "Tickets",
   users: "Users",
   configure: "Configure",
+  projects: "Projects",
+  companies: "Companies",
 };
 
 const Breadcrumb = () => {

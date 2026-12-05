@@ -186,6 +186,18 @@ const Projects = () => {
       maxWidth: "220px",
       title: (project) => project.name,
     },
+    {
+      key: "createdBy",
+      header: "Created by",
+      truncate: true,
+      maxWidth: "140px",
+      title: (project) => project.createdByName || "",
+      render: (project) => (
+        <span className="text-xs text-gray-600">
+          {project.createdByName || "—"}
+        </span>
+      ),
+    },
     ...(showCompanyColumn
       ? [
           {
@@ -456,6 +468,7 @@ const Projects = () => {
         confirmText="Delete"
         confirmVariant="danger"
         requireDeleteConfirmation
+        confirmationValue={deleteTarget?.name}
         loading={deleteLoading}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}

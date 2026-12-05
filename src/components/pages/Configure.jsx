@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Trash2, Pen, ArrowUp, ArrowDown, Lock } from "lucide-react";
+import { Trash2, Pen, ArrowUp, ArrowDown} from "lucide-react";
 import Button from "../common/Button";
 import InputBox from "../common/InputBox";
 import Table from "../common/Table";
@@ -339,7 +339,6 @@ const Configure = () => {
           />
         ) : (
           <span className="flex items-center gap-1.5 font-medium">
-            {row.isDefault && <Lock size={11} className="text-gray-400" />}
             {row.name}
           </span>
         ),

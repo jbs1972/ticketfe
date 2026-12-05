@@ -322,6 +322,7 @@ const Users = () => {
         confirmText="Delete"
         confirmVariant="danger"
         requireDeleteConfirmation
+        confirmationValue={deleteTarget?.email}
         loading={deleteLoading}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}

@@ -1,16 +1,18 @@
 import { useEffect, useState } from "react";
-import { Plus, Pen } from "lucide-react";
+import { Plus, Pen, Trash2 } from "lucide-react";
 import {
   getAllCompanies,
   createCompany,
   updateCompanyName,
   updateCompanyStatus,
+  deleteCompany,
 } from "../../services/company.service";
 import { toastSuccess, toastError } from "../../utilities/toast";
 import useAuth from "../../hooks/useAuth";
 import Table from "../common/Table";
 import Button from "../common/Button";
 import Modal from "../common/Modal";
+import ConfirmDialog from "../common/ConfirmDialog";
 import InputBox from "../common/InputBox";
 import Pagination from "../common/Pagination";
 import { handleEnterNavigation } from "../../hooks/useKeyboardNavigation";
@@ -35,6 +37,8 @@ const Companies = () => {
   const [editName, setEditName] = useState("");
   const [editIsActive, setEditIsActive] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadCompanies = async () => {
     try {
@@ -110,6 +114,26 @@ const Companies = () => {
     }
   };
 
+  const handleDelete = async () => {
+    try {
+      setDeleting(true);
+      await deleteCompany(deleteTarget._id);
+      toastSuccess("Deleted", "Company deleted successfully.");
+      setDeleteTarget(null);
+      if (currentCompanies.length === 1 && currentPage > 1) {
+        setCurrentPage((p) => p - 1);
+      }
+      loadCompanies();
+    } catch (err) {
+      toastError(
+        "Error",
+        err?.response?.data?.message || "Failed to delete company.",
+      );
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   const currentCompanies = companies.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE,
@@ -159,6 +183,24 @@ const Companies = () => {
             className="rounded-md p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-700"
           >
             <Pen size={14} />
+          </button>
+        ) : (
+          <span className="text-xs text-gray-300">—</span>
+        ),
+    },
+    {
+      key: "delete",
+      header: "Delete",
+      headerClassName: "text-center",
+      cellClassName: "text-center",
+      render: (company) =>
+        isSuperAdmin ? (
+          <button
+            onClick={() => setDeleteTarget(company)}
+            title="Delete"
+            className="rounded-md p-1.5 text-red-600 transition-colors hover:bg-red-50"
+          >
+            <Trash2 size={14} />
           </button>
         ) : (
           <span className="text-xs text-gray-300">—</span>
@@ -290,6 +332,19 @@ const Companies = () => {
           )}
         </form>
       </Modal>
+      <ConfirmDialog
+        open={!!deleteTarget}
+        type="delete"
+        title="Delete Company"
+        message={`Permanently delete "${deleteTarget?.name}" and all its users, projects, tickets, comments and files? This cannot be undone.`}
+        confirmText="Delete"
+        confirmVariant="danger"
+        loading={deleting}
+        requireDeleteConfirmation
+        confirmationValue={deleteTarget?.name}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 };

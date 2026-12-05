@@ -39,3 +39,8 @@ export const updateCompanyStatus = async (id, statusData) => {
   );
   return data;
 };
+
+export const deleteCompany = async (id) => {
+  const { data } = await api.delete(`/companies/${id}`, getHeaders());
+  return data;
+};
